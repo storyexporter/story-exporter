@@ -27,11 +27,12 @@ jobs:
           mkdir -p out/story-exporter
           cp -R dist/. out/story-exporter/
           (cd out && zip -qr "../story-exporter-$GITHUB_REF_NAME.zip" story-exporter)
+          cp "story-exporter-$GITHUB_REF_NAME.zip" story-exporter.zip
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           flags=""
           case "$GITHUB_REF_NAME" in *-*) flags="--prerelease";; esac
-          gh release create "$GITHUB_REF_NAME" "story-exporter-$GITHUB_REF_NAME.zip" \
+          gh release create "$GITHUB_REF_NAME" "story-exporter-$GITHUB_REF_NAME.zip" story-exporter.zip \
             --title "Story Exporter $GITHUB_REF_NAME" --generate-notes $flags

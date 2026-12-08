@@ -24,8 +24,7 @@ Takes about 3 minutes. You need **Google Chrome** on a computer (Windows or Mac)
 
 ### 1. Download
 
-1. Go to the **[Releases page](https://github.com/storyexporter/story-exporter/releases)**. While the project is in private testing, you must be signed in to GitHub with an account that has been invited.
-2. Under the newest release, click **`story-exporter-v….zip`** to download it.
+Click **[Download Story Exporter](https://github.com/storyexporter/story-exporter/releases/latest/download/story-exporter.zip)**. This always gets the newest version; no GitHub account is needed. (All versions are on the [Releases page](https://github.com/storyexporter/story-exporter/releases).)
 
 ### 2. Unzip it into a folder you'll keep
 
@@ -85,7 +84,7 @@ The top of the file says **Scope: Whole chat** if Load whole chat reached the be
 
 ### Update to a new version
 
-1. Download the new zip from the [Releases page](https://github.com/storyexporter/story-exporter/releases) and unzip it.
+1. [Download the newest zip](https://github.com/storyexporter/story-exporter/releases/latest/download/story-exporter.zip) and unzip it.
 2. Replace the contents of your existing `story-exporter` folder with the new files.
 3. Go to `chrome://extensions` and click the **reload** icon (↻) on the Story Exporter card.
 
@@ -105,38 +104,30 @@ Go to `chrome://extensions`, click **Remove** on the Story Exporter card, then d
 
 **Steps:**
 
-1. **Check access.** While the project is in private testing the repo is private; once public, this always succeeds.
-   ```sh
-   gh auth status && gh release list --repo storyexporter/story-exporter --limit 1
-   ```
-   If this fails with "not found", the user's GitHub account has no access. Ask them to accept their invitation at https://github.com/storyexporter/story-exporter/invitations, or ask the owner to invite them. If `gh` isn't installed or signed in, ask the user to download the zip by hand (see "Install" above) and skip to step 3.
-
-2. **Download the latest release zip** to a temporary folder:
+1. **Download the latest release zip** to a temporary folder. No GitHub account or `gh` is needed:
    ```sh
    TMP=$(mktemp -d)
-   TAG=$(gh release list --repo storyexporter/story-exporter --limit 1 --json tagName -q '.[0].tagName')
-   gh release download "$TAG" --repo storyexporter/story-exporter --pattern 'story-exporter-*.zip' --dir "$TMP"
-   echo "Downloaded $TAG"
+   curl -fsSL -o "$TMP/story-exporter.zip" https://github.com/storyexporter/story-exporter/releases/latest/download/story-exporter.zip
    ```
-   Releases are marked pre-release, so always pass the tag. Without it, `gh release download` looks for a "latest" full release and fails with "release not found".
+   PowerShell: `Invoke-WebRequest https://github.com/storyexporter/story-exporter/releases/latest/download/story-exporter.zip -OutFile $env:TEMP\story-exporter.zip`
 
-3. **Unpack it to a permanent folder.** Use `~/story-exporter-extension` unless the user prefers another place. If the folder already exists from an earlier install, replace its contents; this is how updates work.
+2. **Unpack it to a permanent folder.** Use `~/story-exporter-extension` unless the user prefers another place. If the folder already exists from an earlier install, replace its contents; this is how updates work.
    ```sh
    DEST="$HOME/story-exporter-extension"
    rm -rf "$DEST" && mkdir -p "$DEST"
-   unzip -q "$TMP"/story-exporter-*.zip -d "$TMP/x"
+   unzip -q "$TMP/story-exporter.zip" -d "$TMP/x"
    cp -R "$TMP/x/story-exporter/." "$DEST/"
    test -f "$DEST/manifest.json" && echo "Ready: $DEST"
    ```
    On Windows without a Unix shell, use PowerShell:
    ```powershell
    $dest = "$HOME\story-exporter-extension"
-   Expand-Archive <zip> -DestinationPath $env:TEMP\se -Force
+   Expand-Archive $env:TEMP\story-exporter.zip -DestinationPath $env:TEMP\se -Force
    Remove-Item $dest -Recurse -Force -ErrorAction SilentlyContinue
    Copy-Item $env:TEMP\se\story-exporter $dest -Recurse
    ```
 
-4. **Hand over to the user** with these exact steps, giving the real folder path:
+3. **Hand over to the user** with these exact steps, giving the real folder path:
    1. Open `chrome://extensions` in Chrome.
    2. Switch on **Developer mode** (top right).
    3. Click **Load unpacked** and select the folder `<DEST>`. For an update, click the reload icon ↻ on the Story Exporter card instead.
@@ -165,7 +156,7 @@ npm run icons     # re-render public/icons/ from assets/icon*.svg
 - `docs/SPEC.md`: the MVP spec, verified page structures per site, and decisions. `docs/RELEASE_PLAN.md`: the road to the Chrome Web Store.
 - Contributing and adding a site: [CONTRIBUTING.md](CONTRIBUTING.md).
 
-**Releasing:** bump `version` in `public/manifest.json` and `package.json`, commit, then push a tag such as `v0.2.0`. The Release workflow tests, builds and zips the extension and publishes the GitHub release. Tags with a hyphen, such as `v0.2.0-rc1`, become pre-releases.
+**Releasing:** bump `version` in `public/manifest.json` and `package.json`, commit, then push a tag such as `v0.2.0`. The Release workflow tests, builds and zips the extension and publishes the GitHub release. Each release has a versioned zip and a `story-exporter.zip`, which the README's download links use. Tags with a hyphen, such as `v0.2.0-rc1`, become pre-releases.
 
 ### Known limits
 

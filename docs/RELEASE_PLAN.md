@@ -1,6 +1,6 @@
 # Release plan: public GitHub → Chrome Web Store
 
-**Status:** decisions made 2026-12-07 (see below); M1 prep in progress · **Current:** v0.1.1 private pre-release, 3 sites (OOC.ai, Tipsy, Afizzy), 1 outside tester invited.
+**Status:** M1 done 2026-12-07: public at github.com/storyexporter/story-exporter, v0.2.0 released with 3 sites (OOC.ai, Tipsy, Afizzy). Next: M2. Zeta (zeta-ai.io) was dropped for now: its chat is in a cross-origin frame (frame.pingpong.ai) that needs an extra host permission.
 
 Two milestones, in order: **M1 public GitHub release** (v0.2.0), then **M2 Chrome Web Store** listing (v1.0.0). M2 reuses most of M1's work (privacy policy, disclaimers, clean repo).
 
@@ -54,11 +54,11 @@ None of the three offers its own chat export, which is the reason for this tool,
 | # | Work | Who |
 |---|---|---|
 | 1 | ~~Decide per-site stance~~ **Done:** OOC.ai without Load whole chat; Tipsy and Afizzy unchanged. | Done |
-| 2 | **Clean the repo:** ~~replace real IDs and names in tests~~ (done). At publish time, push one fresh commit to the new org's repo, authored with the `noreply` address. | Me (you create the org) |
+| 2 | **Done:** **Clean the repo:** ~~replace real IDs and names in tests~~ (done). At publish time, push one fresh commit to the new org's repo, authored with the `noreply` address. | Me (you create the org) |
 | 3 | **Done:** **Docs:** add `PRIVACY.md` (what's read, where it goes, Limited Use statement). Add `RESPONSIBLE_USE.md`: your own chats only, not affiliated with OOC.ai / Tipsy / Afizzy, and how a site operator can ask us to remove an adapter. Add `CONTRIBUTING.md` (how to add a site adapter, synthetic fixtures only), `SECURITY.md`, and issue templates ("export looks wrong", "add a site"). Add a "Not affiliated" line to the README. | Me |
 | 4 | **Done:** **CI:** a GitHub Action that runs tests, typecheck and build on every PR. A release workflow builds the `story-exporter-vX.zip` on each tag, so releases stop depending on my machine. | Me |
-| 5 | **Polish from alpha feedback:** at least one real long-chat Load whole chat test per site, Windows and Mac install checks, any wording fixes. | Me + tester |
-| 6 | **Flip the repo to public**, publish **v0.2.0** as a normal release (not a pre-release), and drop the pre-release workaround from the agent instructions. | You flip the visibility; I do the release |
+| 5 | **Skipped for M1 (you chose to go public first); still worth doing:** **Polish from alpha feedback:** at least one real long-chat Load whole chat test per site, Windows and Mac install checks, any wording fixes. | Me + tester |
+| 6 | **Done:** **Flip the repo to public**, publish **v0.2.0** as a normal release (not a pre-release), and drop the pre-release workaround from the agent instructions. | You flip the visibility; I do the release |
 
 ## M2: Chrome Web Store (v1.0.0)
 
