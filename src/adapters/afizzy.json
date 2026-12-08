@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "afizzy",
+  "platform": "Afizzy",
+  "kind": "character chat",
+  "filePrefix": "afizzy",
+  "match": {
+    "hostnames": ["afizzy.com", "www.afizzy.com"],
+    "pathPattern": "^/chats/[A-Za-z0-9_-]{6,80}/?$"
+  },
+  "title": { "from": "selector", "selector": "header h1" },
+  "selectors": {
+    "conversationRoot": "[data-chat-message-list]",
+    "message": "[data-story-role]",
+    "userRole": "[data-story-role='USER']",
+    "assistantRole": "[data-story-role='CHARACTER']",
+    "content": "[data-testid='message-content']",
+    "exclude": ["button"]
+  },
+  "labels": { "user": "You", "assistant": { "from": "title", "fallback": "Character" } }
+}

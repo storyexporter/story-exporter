@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "tipsy-chat",
+  "platform": "Tipsy",
+  "kind": "character chat",
+  "filePrefix": "tipsy",
+  "match": {
+    "hostnames": ["tipsy.chat", "www.tipsy.chat"],
+    "pathPattern": "^/(chat|custom-chat)/[0-9]{6,24}/?$"
+  },
+  "title": { "from": "documentTitle", "pattern": "^Chat With (.+?) \\| Tipsy\\b" },
+  "selectors": {
+    "conversationRoot": "[data-testid='chat.window.view']",
+    "message": "[data-testid='chat.message.userView'], [data-testid='chat.message.characterView']",
+    "userRole": "[data-testid='chat.message.userView']",
+    "assistantRole": "[data-testid='chat.message.characterView']",
+    "content": "[data-chat-entry-content]",
+    "exclude": ["button"]
+  },
+  "labels": { "user": "You", "assistant": { "from": "title", "pattern": "^(.+?)(?: \\| |$)", "fallback": "Character" } }
+}

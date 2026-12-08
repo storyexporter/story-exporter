@@ -1,0 +1,33 @@
+name: Export looks wrong
+description: Missing or extra messages, wrong speaker, broken formatting, or an error
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Please don't paste real chat text or screenshots of private chats.** Describe the problem, or make up a short example."
+  - type: dropdown
+    id: site
+    attributes:
+      label: Site
+      options: [OOC.ai story, OOC.ai character chat, Tipsy, Afizzy, Other]
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What went wrong?
+      placeholder: "e.g. The page shows 40 messages, the file has 38. Two of my messages were labelled as the character."
+    validations: { required: true }
+  - type: input
+    id: error
+    attributes:
+      label: Error message shown in the popup (if any)
+  - type: input
+    id: version
+    attributes:
+      label: Extension version
+      description: Shown on the Story Exporter card in chrome://extensions
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      placeholder: Chrome 131 on Windows 11

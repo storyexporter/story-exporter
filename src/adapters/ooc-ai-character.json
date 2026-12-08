@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "ooc-ai-character",
+  "platform": "OOC.ai",
+  "kind": "character chat",
+  "filePrefix": "ooc-ai",
+  "match": {
+    "hostnames": ["ooc.ai"],
+    "pathPattern": "^/character/[0-9a-f]{24}/chat/[0-9a-f]{24}/?$"
+  },
+  "title": { "from": "documentTitle", "pattern": "^(.+?) - OOC$" },
+  "selectors": {
+    "conversationRoot": "[data-scroll-restoration-id] .px-3",
+    "message": "[data-sender]",
+    "userRole": "[data-sender='user']",
+    "assistantRole": "[data-sender='assistant']",
+    "content": ".wrtn-markdown",
+    "exclude": [".wrtn-codeblock-header", "button"]
+  },
+  "loadWholeChat": false,
+  "labels": { "user": "You", "assistant": { "from": "title", "fallback": "Character" } }
+}

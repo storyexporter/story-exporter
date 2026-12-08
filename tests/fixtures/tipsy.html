@@ -1,0 +1,23 @@
+<main class="relative">
+  <div class="relative flex flex-col rounded-[10px] border" data-testid="chat.window.view">
+    <div data-testid="chat.header.characterButton"><span>Lantern Keeper</span></div>
+    <div class="flex min-h-0 flex-1 flex-col"><div class="relative min-h-0 flex-1">
+      <div class="no-transition-scrollbar h-full overflow-auto pb-12">
+        <div class="flex h-[38px] items-center justify-center py-1 hidden"><button data-testid="chat.list.historyRetryButton">Retry</button></div>
+        <div class="relative flex select-text items-center px-4 pb-1" data-rum-chat-message="message:1" data-testid="chat.message.characterView">
+          <div class="relative max-w-[70%] rounded-[10px] rounded-tl-none"><div><div class="markdown-character min-h-[38px] px-3 pb-2.5 pt-2">
+            <div data-chat-entry-content=""><p><em><span class="markdown-tts-text">The rain taps the window.</span></em></p><p><span class="markdown-tts-text">"Can you see the light?"</span></p><p><img src="https://img.example.test/scene.webp" alt="A lighthouse at dusk"></p></div>
+          </div></div></div>
+        </div>
+        <div class="relative flex select-text items-center justify-end py-1" data-rum-chat-message="message:2" data-testid="chat.message.userView">
+          <div class="relative max-w-[70%]"><div class="markdown-user px-3 py-2"><div data-chat-entry-content=""><p><span class="markdown-tts-text">Yes, I can.</span></p></div></div></div>
+        </div>
+        <div class="relative flex select-text items-center px-4 pb-1" data-rum-chat-message="message:3" data-testid="chat.message.characterView">
+          <div class="relative max-w-[70%]"><div><div class="markdown-character px-3"><div data-chat-entry-content=""><p><strong><span class="markdown-tts-text">Good eyes.</span></strong><br><span class="markdown-tts-text">She lights the lamp.</span></p></div></div></div>
+          <div data-testid="chat.actionBar.view"><button data-testid="chat.regenerateButton">Regenerate</button><button data-testid="chat.likeButton">Like</button></div></div>
+        </div>
+      </div>
+    </div></div>
+    <div data-testid="chat.input.row"><textarea data-testid="chat.input.textField">draft text</textarea></div>
+  </div>
+</main>

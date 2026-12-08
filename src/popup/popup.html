@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Story Exporter</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1><img src="./icons/icon-32.png" alt="" width="20" height="20" /> Story Exporter</h1>
+        <p id="site" class="muted">Checking this page…</p>
+      </header>
+      <section id="chat" hidden>
+        <p id="count" class="count"></p>
+        <p id="hint" class="muted hint" hidden>Scroll up to the first message to include the whole chat, then Export.</p>
+        <div class="row" id="loadRow">
+          <button id="load" type="button">Load whole chat</button>
+          <button id="stop" type="button" hidden>Stop</button>
+        </div>
+        <button id="export" type="button" class="primary">Export</button>
+      </section>
+      <p id="status" class="status" role="status"></p>
+      <ul id="warnings" class="warnings"></ul>
+    </main>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>

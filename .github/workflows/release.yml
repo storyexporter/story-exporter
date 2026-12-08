@@ -1,0 +1,37 @@
+name: Release
+# Push a tag like v0.2.0 (matching the version in public/manifest.json) to build and publish the zip.
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Check manifest version matches tag
+        run: |
+          v=$(node -p "require('./public/manifest.json').version")
+          test "v$v" = "$GITHUB_REF_NAME" || { echo "manifest version v$v != tag $GITHUB_REF_NAME"; exit 1; }
+      - name: Zip
+        run: |
+          mkdir -p out/story-exporter
+          cp -R dist/. out/story-exporter/
+          (cd out && zip -qr "../story-exporter-$GITHUB_REF_NAME.zip" story-exporter)
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=""
+          case "$GITHUB_REF_NAME" in *-*) flags="--prerelease";; esac
+          gh release create "$GITHUB_REF_NAME" "story-exporter-$GITHUB_REF_NAME.zip" \
+            --title "Story Exporter $GITHUB_REF_NAME" --generate-notes $flags

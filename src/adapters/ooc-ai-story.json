@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "ooc-ai-story",
+  "platform": "OOC.ai",
+  "kind": "story",
+  "filePrefix": "ooc-ai",
+  "match": {
+    "hostnames": ["ooc.ai"],
+    "pathPattern": "^/story/[0-9a-f]{24}/episode/[0-9a-f]{24}/?$"
+  },
+  "title": { "from": "documentTitle", "pattern": "^(.+?) - OOC$" },
+  "selectors": {
+    "conversationRoot": "[data-scroll-restoration-id] .px-3",
+    "message": ":scope > div",
+    "userRole": ".border-b.border-t.py-5",
+    "assistantRole": ":has(> .min-h-5.py-8)",
+    "content": ".wrtn-markdown",
+    "exclude": [".wrtn-codeblock-header", "button"]
+  },
+  "loadWholeChat": false,
+  "labels": { "user": "You", "assistant": "Narrator" }
+}

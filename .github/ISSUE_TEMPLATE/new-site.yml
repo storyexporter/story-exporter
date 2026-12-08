@@ -1,0 +1,21 @@
+name: Support a new site
+description: Ask for (or offer to build) support for another story or character chat site
+labels: [new site]
+body:
+  - type: input
+    id: site
+    attributes:
+      label: Site address
+    validations: { required: true }
+  - type: textarea
+    id: pages
+    attributes:
+      label: Which chat pages?
+      placeholder: "e.g. character chats at example.com/chat/<id>"
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you ask
+      options:
+        - label: I checked the site's terms of service, and they don't forbid exporting your own chats.
+        - label: I'm willing to help test it.

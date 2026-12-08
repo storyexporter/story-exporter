@@ -1,0 +1,42 @@
+<!-- Afizzy renders a mobile and a desktop copy of the chat; only one is visible. -->
+<div class="relative flex h-dvh flex-col px-4 sm:hidden" style="display:none">
+  <header data-testid="mobile-chat-header"><h1 class="truncate text-sm">Juniper</h1></header>
+  <main data-chat-scroll-viewport="true" data-testid="mobile-chat-scroll"><div class="space-y-4"><div>
+    <div class="space-y-4 outline-none" tabindex="-1" data-chat-message-list="true">
+      <div class="flex justify-end" data-story-role="USER"><div data-testid="message-content"><div translate="yes"><p>mobile copy</p></div></div></div>
+    </div>
+  </div></div></main>
+</div>
+<div class="hidden sm:block">
+  <header><div class="mx-auto grid max-w-[1500px]">
+    <a href="/characters/ugc_0000000000" aria-label="Open character details" data-chat-temporary-detail="true"><img src="https://cdn.example.test/juniper.webp" alt=""><h1 class="min-w-0 truncate text-sm">Juniper</h1></a>
+    <button data-chat-model-memory-entry="true"><span>Model</span></button>
+  </div></header>
+  <main class="chat-scrollbar flex min-h-0 flex-1 flex-col overflow-y-auto" data-chat-scroll-viewport="true" data-testid="desktop-chat-scroll"><div class="space-y-4"><div>
+    <div class="space-y-4 outline-none" tabindex="-1" data-chat-message-list="true">
+      <div class="space-y-3" data-testid="opening-staged-presentation">
+        <section class="relative flex items-end" data-testid="opening-tagline" data-start-story-source="story-background"><p data-testid="story-background-copy">Juniper, a cheerful gardener.</p></section>
+        <div data-testid="opening-staged-slot">
+          <div class="flex justify-start pt-[7px]" data-start-story-source="message" data-story-role="CHARACTER" data-story-message-id="msg_1" tabindex="0">
+            <div class="flex min-w-0 flex-col items-start"><div class="relative min-w-0" data-story-character-bubble="true"><div data-chat-message-text="true"><div data-reading-text="true">
+              <div class="message-content" data-testid="message-content"><div translate="yes">
+                <p class="whitespace-pre-wrap">Juniper is sorting seed packets at the greenhouse.</p>
+                <p class="whitespace-pre-wrap"><span class="text-[15px]">"Oh! A visitor. Mind the tomatoes."</span></p>
+              </div></div>
+            </div></div><button aria-label="More">⋯</button></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end" data-start-story-source="message" data-story-role="USER" data-story-message-id="msg_2">
+        <div><div data-testid="message-content"><div translate="yes"><p class="whitespace-pre-wrap">I step carefully around the pots.</p></div></div></div>
+      </div>
+      <div class="flex justify-start pt-[7px]" data-start-story-source="message" data-story-role="CHARACTER" data-story-message-id="msg_3">
+        <div data-story-character-bubble="true"><div data-testid="message-content"><div translate="yes">
+          <p class="whitespace-pre-wrap">Juniper laughs softly.
+She smiles.</p>
+        </div></div>
+        <div data-testid="latest-character-actions"><button>Image</button><button>Regenerate</button></div></div>
+      </div>
+    </div>
+  </div></div></main>
+</div>
