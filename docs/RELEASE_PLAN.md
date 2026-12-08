@@ -57,7 +57,7 @@ None of the three offers its own chat export, which is the reason for this tool,
 | 2 | **Done:** **Clean the repo:** ~~replace real IDs and names in tests~~ (done). At publish time, push one fresh commit to the new org's repo, authored with the `noreply` address. | Me (you create the org) |
 | 3 | **Done:** **Docs:** add `PRIVACY.md` (what's read, where it goes, Limited Use statement). Add `RESPONSIBLE_USE.md`: your own chats only, not affiliated with OOC.ai / Tipsy / Afizzy, and how a site operator can ask us to remove an adapter. Add `CONTRIBUTING.md` (how to add a site adapter, synthetic fixtures only), `SECURITY.md`, and issue templates ("export looks wrong", "add a site"). Add a "Not affiliated" line to the README. | Me |
 | 4 | **Done:** **CI:** a GitHub Action that runs tests, typecheck and build on every PR. A release workflow builds the `story-exporter-vX.zip` on each tag, so releases stop depending on my machine. | Me |
-| 5 | **Skipped for M1 (you chose to go public first); still worth doing:** **Polish from alpha feedback:** at least one real long-chat Load whole chat test per site, Windows and Mac install checks, any wording fixes. | Me + tester |
+| 5 | **Partly done:** v0.2.0 tested by the owner in Chrome on real long chats (2026-12-07): works. Still open: **Polish from alpha feedback:** at least one real long-chat Load whole chat test per site, Windows and Mac install checks, any wording fixes. | Me + tester |
 | 6 | **Done:** **Flip the repo to public**, publish **v0.2.0** as a normal release (not a pre-release), and drop the pre-release workaround from the agent instructions. | You flip the visibility; I do the release |
 
 ## M2: Chrome Web Store (v1.0.0)
